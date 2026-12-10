@@ -1,0 +1,46 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {createGovernance,GOVERNANCE_CONTRACT}=require('../src/nyra/group-governance');
+const {createRepository,createMemoryAdapter}=require('../src/nyra/runtime-store');
+const {INTENT_CONTRACT}=require('../src/nyra/natural-assistant');
+async function main(){
+ let now=1000000,calls=0,lastInput;
+ const repo=createRepository(createMemoryAdapter());
+ const owner='5511999999999@s.whatsapp.net',group='120123@g.us';
+ const interpret=async input=>{calls++;lastInput=input;const text=input.text;
+  if(text==='Myika, libera figurinhas')return {action:'clarify',confidence:'medium',evidence:text,message:'Pra quem?',changes:[]};
+  if(text==='todos')return {action:'policy',confidence:'high',contextUse:'continuation',evidence:text,changes:[{field:'tools',value:['sticker.create']},{field:'audience',value:'mentioned'}]};
+  if(text==='arroz'&&input.context?.question)return {action:'clarify',confidence:'medium',contextUse:'continuation',evidence:text,message:'Quem poderá usar? Só você ou o pessoal?',changes:[]};
+  if(text==='e só pra mim agora')return {action:'policy',confidence:'high',evidence:text,changes:[{field:'audience',value:'owner'}]};
+  return {action:'chat',changes:[]};
+ };
+ const make=tools=>createGovernance({repository:repo,ownerId:owner,availableTools:tools,interpret,now:()=>now});
+ let gov=make(['sticker.create']),seq=0;
+ const event=(text,overrides={})=>({id:String(++seq),group,text,actor:{id:owner,owner:true,aliases:[owner]},targets:[],...overrides});
+ assert.equal(await gov.handle(event('arroz')),null);assert.equal(calls,0);
+ assert.equal(await gov.handle(event('Nyra, arroz')),null);assert.equal(calls,0,'name alone must not spend an interpretation call');
+ assert.equal((await gov.handle(event('Myika, libera figurinhas'))).action,'clarify');
+ assert.equal((await gov.read(group)).policy.mode,'locked');
+ assert.equal(await gov.handle(event('todos',{actor:{id:'outro',owner:false}})),null);
+ const another=await gov.handle(event('arroz'));assert.equal(another.action,'clarify');assert.match(another.text,/Quem/);
+ gov=make(['sticker.create']); // clarification survives a restart
+ const complete=await gov.handle(event('todos'));assert.equal(complete.action,'policy');
+ assert.deepEqual(complete.policy.tools,['sticker.create']);assert.equal(complete.policy.audience,'mentioned');
+ assert.equal(complete.policy.mode,'locked','enabling a tool must not silently activate conversation');
+ assert.match(lastInput.context.originalText,/libera figurinhas/);
+ assert.equal((await gov.handle(event('e só pra mim agora'))).policy.audience,'owner');
+ assert.ok(lastInput.context.lastAppliedOrder);
+ await gov.handle(event('Myika, libera figurinhas'));
+ await gov.handle(event('arroz kkk, deixa isso, como você tá?'));
+ assert.equal((await gov.read(group)).clarification,null,'topic change discards pending context');
+ const previous=calls;await gov.handle(event('arroz'));assert.equal(calls,previous);
+ await gov.handle(event('Myika, libera figurinhas'));now+=120001;
+ const expired=calls;assert.equal(await gov.handle(event('todos')),null);assert.equal(calls,expired);
+ await gov.handle(event('Myika, libera figurinhas'));
+ assert.equal(await gov.handle(event('todos',{group:'120999@g.us'})),null,'context never crosses groups');
+ const unavailable=make([]);const rejected=await unavailable.handle(event('todos'));
+ assert.equal(rejected.action,'decline');assert.match(rejected.text,/não está disponível/);
+ assert.match(GOVERNANCE_CONTRACT,/arroz/);assert.match(INTENT_CONTRACT,/arroz/);
+ console.log(JSON.stringify({test:'contextual_commands',status:'passed',realModelCalls:0,syntheticInterpreterCalls:calls}));
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,507 @@
+{
+  "measurementDate": "2026-12-10",
+  "kind": "local-offline-contract-suite",
+  "sourceFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "LF, relative paths, sorted source/test lists",
+    "digest": "29cb9abe9ef28326ec94f68f6a8fa1878eb27b38866363585032db4ddd33a427",
+    "files": [
+      "index.js",
+      "scripts/test.js",
+      "scripts/offline.js",
+      "src/nyra/assistant-runtime.js",
+      "src/nyra/canon.js",
+      "src/nyra/causal-state.js",
+      "src/nyra/cloudflare-review.js",
+      "src/nyra/cognitive-policy.js",
+      "src/nyra/command-understanding.js",
+      "src/nyra/compaction.js",
+      "src/nyra/continuity.js",
+      "src/nyra/core-policy.js",
+      "src/nyra/experience-journal.js",
+      "src/nyra/gemini-cognition.js",
+      "src/nyra/governance-output.js",
+      "src/nyra/group-compact-context.js",
+      "src/nyra/group-constraints.js",
+      "src/nyra/group-dialogue.js",
+      "src/nyra/group-governance.js",
+      "src/nyra/group-grounding.js",
+      "src/nyra/group-policy-text.js",
+      "src/nyra/group-response.js",
+      "src/nyra/group-runtime.js",
+      "src/nyra/learning-gate.js",
+      "src/nyra/memory-ledger.js",
+      "src/nyra/model-lifecycle-runtime.js",
+      "src/nyra/model-lifecycle.js",
+      "src/nyra/natural-assistant.js",
+      "src/nyra/provider-budget.js",
+      "src/nyra/public-tools.js",
+      "src/nyra/quota-clock.js",
+      "src/nyra/runtime-store.js",
+      "src/nyra/safe-tools.js",
+      "src/nyra/sleep-state.js",
+      "src/nyra/social-boundaries.js",
+      "src/nyra/social-brain.js",
+      "src/nyra/sticker-auto.js",
+      "src/nyra/sticker-progress.js",
+      "src/nyra/task-engine.js",
+      "src/nyra/tool-assimilation.js",
+      "src/nyra/trait-policy.js",
+      "src/nyra/web-search.js",
+      "src/nyra/whatsapp-dispatcher.js",
+      "tools/nyra-causal-state-test.js",
+      "tools/nyra-command-context-test.js",
+      "tools/nyra-compact-context-test.js",
+      "tools/nyra-compaction-test.js",
+      "tools/nyra-core-contract-test.js",
+      "tools/nyra-group-authority-voice-test.js",
+      "tools/nyra-group-dialogue-test.js",
+      "tools/nyra-group-pressure-test.js",
+      "tools/nyra-group-repair-context-test.js",
+      "tools/nyra-group-response-test.js",
+      "tools/nyra-group-screenshot-regression-test.js",
+      "tools/nyra-group-test.js",
+      "tools/nyra-group-topic-relevance-test.js",
+      "tools/nyra-model-lifecycle-test.js",
+      "tools/nyra-natural-assistant-test.js",
+      "tools/nyra-provider-budget-test.js",
+      "tools/nyra-sleep-state-test.js",
+      "tools/nyra-sticker-auto-test.js",
+      "tools/nyra-sticker-border-test.js",
+      "tools/nyra-sticker-progress-test.js"
+    ]
+  },
+  "environment": {
+    "node": "v26.13.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "logicalCpus": 8,
+    "totalMemoryGiB": 11.84
+  },
+  "protocol": {
+    "repetitions": 3,
+    "execution": "sequential fresh subprocesses",
+    "warmup": "none discarded",
+    "inputs": "synthetic fixtures",
+    "network": "blocked by test preload",
+    "externalModels": false,
+    "timingIncludes": "process startup, assertions, fixture timers, storage and scheduling",
+    "caveat": "No cross-system throughput, production latency, peak-memory or model-quality claim."
+  },
+  "counts": {
+    "sourceModules": 40,
+    "suites": 20,
+    "runtimeNpmDependencies": 0
+  },
+  "elapsedMs": {
+    "min": 8404.58,
+    "median": 8625.66,
+    "max": 8896.22
+  },
+  "runs": [
+    {
+      "run": 1,
+      "elapsedMs": 8404.58,
+      "summary": {
+        "status": "passed",
+        "suites": 20,
+        "realModelCalls": 0,
+        "network": "blocked by test preload"
+      },
+      "records": [
+        {
+          "test": "contextual_commands",
+          "status": "passed",
+          "realModelCalls": 0,
+          "syntheticInterpreterCalls": 9
+        },
+        {
+          "test": "compact_group_context",
+          "status": "passed",
+          "originalSystemChars": 5855,
+          "compactSystemChars": 3650,
+          "realModelCalls": 0
+        },
+        {
+          "test": "public_core_contract",
+          "status": "passed",
+          "repeatedMerges": 30,
+          "heldOutCases": 3,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_authority_and_unknown_voice",
+          "status": "passed",
+          "checks": 97,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_dialogue_refinement",
+          "status": "passed",
+          "assertions": 38,
+          "boundedUnicodeEvents": 800,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_extended_pressure",
+          "status": "passed",
+          "delayedFlood": 45,
+          "longGroupTurns": 64,
+          "speakers": 6,
+          "restarts": 1,
+          "turnsWithCompaction": 56,
+          "realModelCalls": 0,
+          "atomicValidation": true,
+          "cancelUncooperativeWork": true
+        },
+        {
+          "test": "group_repair_context",
+          "checks": 601,
+          "status": "passed",
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_response_attribution",
+          "status": "passed",
+          "realModelCalls": 0,
+          "nativeAssistantRole": true,
+          "profileNotAuthority": true,
+          "draftFailuresDetected": true,
+          "attributionChecks": 126,
+          "constraintChecks": 177
+        },
+        {
+          "test": "group_screenshot_regressions",
+          "status": "passed",
+          "realModelCalls": 0
+        },
+        {
+          "test": "groups",
+          "status": "passed",
+          "messages": 60,
+          "realModelCalls": 0,
+          "ordersInterpreted": 10,
+          "renderCount": 3
+        },
+        {
+          "test": "group_pressure",
+          "inputs": 100,
+          "speakers": 6,
+          "replies": 24,
+          "maxConcurrent": 1,
+          "rssMB": 55,
+          "status": "passed"
+        },
+        {
+          "test": "group_topic_relevance",
+          "status": "passed",
+          "checks": 147,
+          "realModelCalls": 0
+        },
+        {
+          "test": "sticker_auto",
+          "status": "passed",
+          "renders": 19,
+          "analyses": 2,
+          "realModelCalls": 0,
+          "scopes": [
+            "all",
+            "owner",
+            "selected"
+          ],
+          "manualWithoutMention": true,
+          "cancellation": true,
+          "dedup": true
+        },
+        {
+          "test": "sticker_border_batches",
+          "status": "passed",
+          "sameSenderVideos": 3,
+          "separateSenders": true,
+          "manualAndAuto": true,
+          "expiry": true,
+          "revocation": true,
+          "realModelCalls": 0
+        },
+        {
+          "test": "sticker_progress_and_isolation",
+          "status": "passed",
+          "interleavedRequests": 6,
+          "deduplicated": true,
+          "quotedPeerSilent": true,
+          "realModelCalls": 0
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "elapsedMs": 8625.66,
+      "summary": {
+        "status": "passed",
+        "suites": 20,
+        "realModelCalls": 0,
+        "network": "blocked by test preload"
+      },
+      "records": [
+        {
+          "test": "contextual_commands",
+          "status": "passed",
+          "realModelCalls": 0,
+          "syntheticInterpreterCalls": 9
+        },
+        {
+          "test": "compact_group_context",
+          "status": "passed",
+          "originalSystemChars": 5855,
+          "compactSystemChars": 3650,
+          "realModelCalls": 0
+        },
+        {
+          "test": "public_core_contract",
+          "status": "passed",
+          "repeatedMerges": 30,
+          "heldOutCases": 3,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_authority_and_unknown_voice",
+          "status": "passed",
+          "checks": 97,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_dialogue_refinement",
+          "status": "passed",
+          "assertions": 38,
+          "boundedUnicodeEvents": 800,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_extended_pressure",
+          "status": "passed",
+          "delayedFlood": 45,
+          "longGroupTurns": 64,
+          "speakers": 6,
+          "restarts": 1,
+          "turnsWithCompaction": 56,
+          "realModelCalls": 0,
+          "atomicValidation": true,
+          "cancelUncooperativeWork": true
+        },
+        {
+          "test": "group_repair_context",
+          "checks": 601,
+          "status": "passed",
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_response_attribution",
+          "status": "passed",
+          "realModelCalls": 0,
+          "nativeAssistantRole": true,
+          "profileNotAuthority": true,
+          "draftFailuresDetected": true,
+          "attributionChecks": 126,
+          "constraintChecks": 177
+        },
+        {
+          "test": "group_screenshot_regressions",
+          "status": "passed",
+          "realModelCalls": 0
+        },
+        {
+          "test": "groups",
+          "status": "passed",
+          "messages": 60,
+          "realModelCalls": 0,
+          "ordersInterpreted": 10,
+          "renderCount": 3
+        },
+        {
+          "test": "group_pressure",
+          "inputs": 100,
+          "speakers": 6,
+          "replies": 24,
+          "maxConcurrent": 1,
+          "rssMB": 55,
+          "status": "passed"
+        },
+        {
+          "test": "group_topic_relevance",
+          "status": "passed",
+          "checks": 147,
+          "realModelCalls": 0
+        },
+        {
+          "test": "sticker_auto",
+          "status": "passed",
+          "renders": 19,
+          "analyses": 2,
+          "realModelCalls": 0,
+          "scopes": [
+            "all",
+            "owner",
+            "selected"
+          ],
+          "manualWithoutMention": true,
+          "cancellation": true,
+          "dedup": true
+        },
+        {
+          "test": "sticker_border_batches",
+          "status": "passed",
+          "sameSenderVideos": 3,
+          "separateSenders": true,
+          "manualAndAuto": true,
+          "expiry": true,
+          "revocation": true,
+          "realModelCalls": 0
+        },
+        {
+          "test": "sticker_progress_and_isolation",
+          "status": "passed",
+          "interleavedRequests": 6,
+          "deduplicated": true,
+          "quotedPeerSilent": true,
+          "realModelCalls": 0
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "elapsedMs": 8896.22,
+      "summary": {
+        "status": "passed",
+        "suites": 20,
+        "realModelCalls": 0,
+        "network": "blocked by test preload"
+      },
+      "records": [
+        {
+          "test": "contextual_commands",
+          "status": "passed",
+          "realModelCalls": 0,
+          "syntheticInterpreterCalls": 9
+        },
+        {
+          "test": "compact_group_context",
+          "status": "passed",
+          "originalSystemChars": 5855,
+          "compactSystemChars": 3650,
+          "realModelCalls": 0
+        },
+        {
+          "test": "public_core_contract",
+          "status": "passed",
+          "repeatedMerges": 30,
+          "heldOutCases": 3,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_authority_and_unknown_voice",
+          "status": "passed",
+          "checks": 97,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_dialogue_refinement",
+          "status": "passed",
+          "assertions": 38,
+          "boundedUnicodeEvents": 800,
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_extended_pressure",
+          "status": "passed",
+          "delayedFlood": 45,
+          "longGroupTurns": 64,
+          "speakers": 6,
+          "restarts": 1,
+          "turnsWithCompaction": 56,
+          "realModelCalls": 0,
+          "atomicValidation": true,
+          "cancelUncooperativeWork": true
+        },
+        {
+          "test": "group_repair_context",
+          "checks": 601,
+          "status": "passed",
+          "realModelCalls": 0
+        },
+        {
+          "test": "group_response_attribution",
+          "status": "passed",
+          "realModelCalls": 0,
+          "nativeAssistantRole": true,
+          "profileNotAuthority": true,
+          "draftFailuresDetected": true,
+          "attributionChecks": 126,
+          "constraintChecks": 177
+        },
+        {
+          "test": "group_screenshot_regressions",
+          "status": "passed",
+          "realModelCalls": 0
+        },
+        {
+          "test": "groups",
+          "status": "passed",
+          "messages": 60,
+          "realModelCalls": 0,
+          "ordersInterpreted": 10,
+          "renderCount": 3
+        },
+        {
+          "test": "group_pressure",
+          "inputs": 100,
+          "speakers": 6,
+          "replies": 24,
+          "maxConcurrent": 1,
+          "rssMB": 53,
+          "status": "passed"
+        },
+        {
+          "test": "group_topic_relevance",
+          "status": "passed",
+          "checks": 147,
+          "realModelCalls": 0
+        },
+        {
+          "test": "sticker_auto",
+          "status": "passed",
+          "renders": 19,
+          "analyses": 2,
+          "realModelCalls": 0,
+          "scopes": [
+            "all",
+            "owner",
+            "selected"
+          ],
+          "manualWithoutMention": true,
+          "cancellation": true,
+          "dedup": true
+        },
+        {
+          "test": "sticker_border_batches",
+          "status": "passed",
+          "sameSenderVideos": 3,
+          "separateSenders": true,
+          "manualAndAuto": true,
+          "expiry": true,
+          "revocation": true,
+          "realModelCalls": 0
+        },
+        {
+          "test": "sticker_progress_and_isolation",
+          "status": "passed",
+          "interleavedRequests": 6,
+          "deduplicated": true,
+          "quotedPeerSilent": true,
+          "realModelCalls": 0
+        }
+      ]
+    }
+  ]
+}

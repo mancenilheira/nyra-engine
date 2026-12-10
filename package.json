@@ -1,0 +1,16 @@
+{
+  "name": "nyra-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Experimental conversational runtime: attributed context, evidence-gated learning, group governance and bounded provider use.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "index.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "demo": "node examples/group.js",
+    "audit:public": "node scripts/audit-public.js"
+  },
+  "repository": { "type": "git", "url": "https://github.com/mancenilheira/nyra-engine.git" }
+}
